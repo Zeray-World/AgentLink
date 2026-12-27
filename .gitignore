@@ -1,0 +1,21 @@
+# Python virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Runtime state (never commit session tokens or window locks)
+.agentlink-lan/
+session.json
+window.lock
+*.tmp
+*.log
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
