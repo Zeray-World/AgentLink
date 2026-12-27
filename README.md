@@ -1,4 +1,4 @@
-# AgentLink · LAN AI Remote Control
+﻿# AgentLink · LAN AI Remote Control
 
 > **Let your AI operate a second computer on the same LAN — visible, encrypted, and always under human control.**
 > Pick roles on two windows → verify fingerprints → your AI runs approved commands, reads device info, and answers your questions in the window.
@@ -44,7 +44,7 @@ In **Confirm (确认)** mode, each `exec` command is shown in full with its work
 
 ### 5. Messages & answers between B and the local AI
 
-![Messages and replies](screenshots/05-messages.png)
+![Messages and replies](screenshots/05-messages-and-replies.png)
 
 B can interrupt with live notes or attach notes to a task result. On A, you can ask the AI *"Why are you running this?"* linked to a specific job ID — the AI reads `local_questions` from the CLI and replies into this tab (never visible to B unless you tell it).
 
