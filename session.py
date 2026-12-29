@@ -21,7 +21,9 @@ class Session:
         self.key = secrets.token_urlsafe(32)
         self.calls = {}
         self.active = None
-        self.inbox = deque(maxlen=100)
+        # 未读插话不设 maxlen：固定容量会在第 101 条到达时静默挤掉最早的未读消息。
+        # messages() 读取后会 clear() 清空，积压只发生在未读取期间。
+        self.inbox = deque()
         self.worker = self.server = self.review = None
         self.queue = asyncio.Queue(128)
         self.closed = False
