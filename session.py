@@ -325,10 +325,13 @@ class Session:
         if mode not in MODES:
             raise ValueError("无效的权限档位")
         self.mode = mode
-        if mode == "readonly":
-            self.grants.update(info=True, list=True, exec=False)
-        else:
-            self.grants.update(info=True, list=True, exec=True)
+        # grants 表示被控端 B 授予的细分开关：只有 B 切自身档位才同步更新；
+        # A 切自身档位只改本机发起档位 mode，不能篡改 B 端授权显示与 status。
+        if self.role == "B":
+            if mode == "readonly":
+                self.grants.update(info=True, list=True, exec=False)
+            else:
+                self.grants.update(info=True, list=True, exec=True)
         self.log("本机权限档位  ·  " + MODE_LABELS[mode])
         if (
             mode == "readonly"
